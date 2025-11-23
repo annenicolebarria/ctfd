@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig-a-Job - Saved Jobs</title>
+    <link rel="stylesheet" href="saved-jobs.css?v=2">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="img/box_white.png" alt="Gig-a-Job Logo" class="logo-icon">
+                    <span class="logo-text">Gig-a-Job</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+                <a href="saved-jobs.html" class="nav-link active">Saved Jobs</a>
+                <a href="profile.html" class="nav-link">My Profile</a>
+                <a href="post-job.html" class="nav-link">Post a Job</a>
+            </div>
+            <div class="nav-right">
+                <div class="settings-dropdown-container">
+                    <button class="settings-button" id="settingsDropdownBtn">
+                        <img src="img/settings.png" alt="Settings" class="settings-icon">
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <a href="profile.html" class="dropdown-item">My Profile</a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-container">
+            <h1 class="page-title">Saved Jobs</h1>
+            <p class="page-subtitle">Your bookmarked job opportunities</p>
+
+            <div class="saved-jobs-grid">
+                <div class="job-card">
+                    <img src="img/1.png" alt="Starbucks" class="company-logo">
+                    <div class="job-info">
+                        <h3 class="job-title">Cashier</h3>
+                        <p class="company-name">Starbucks Corporation</p>
+                        <p class="job-details">₱300 / hr  •  C. Raymundo, Pasig</p>
+                        <p class="job-type">Part-time • Onsite</p>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply</button>
+                        <button class="remove-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <img src="img/2.png" alt="Mr. Reyes" class="company-logo">
+                    <div class="job-info">
+                        <h3 class="job-title">Lawnmower</h3>
+                        <p class="company-name">Mr. Reyes</p>
+                        <p class="job-details">₱750 / day  •  Cainta, Rizal</p>
+                        <p class="job-type">Gig • Onsite</p>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply</button>
+                        <button class="remove-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <img src="img/4.png" alt="Seattle's Best Coffee" class="company-logo">
+                    <div class="job-info">
+                        <h3 class="job-title">Barista</h3>
+                        <p class="company-name">Seattle's Best Coffee</p>
+                        <p class="job-details">₱650 / day  •  Cainta, Rizal</p>
+                        <p class="job-type">Part-time • Onsite</p>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply</button>
+                        <button class="remove-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content">
+            <h2>Remove Job?</h2>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons">
+                <button class="confirm-btn" id="confirmBtn">Remove</button>
+                <button class="cancel-btn" id="cancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- Notification Modal -->
+        <div class="notification-modal" id="notificationModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; box-shadow:0 4px 24px rgba(0,0,0,0.15); border-radius:16px; padding:2rem 2.5rem; z-index:9999; text-align:center;">
+            <span id="notificationMessage" style="font-size:1.2rem; color:#3d2817;"></span>
+        </div>
+
+    <script src="saved-jobs.js"></script>
+</body>
+</html>

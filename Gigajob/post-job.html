@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig-a-Job - Post a Job</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="post-job.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="img/box_white.png" alt="Gig-a-Job Logo" class="logo-icon">
+                    <span class="logo-text">Gig-a-Job</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+                <a href="saved-jobs.html" class="nav-link">Saved Jobs</a>
+                <a href="profile.html" class="nav-link">My Profile</a>
+                <a href="post-job.html" class="nav-link active">Post a Job</a>
+            </div>
+            <div class="nav-right">
+                <div class="settings-dropdown-container">
+                    <button class="settings-button" id="settingsDropdownBtn">
+                        <img src="img/settings.png" alt="Settings" class="settings-icon">
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <a href="profile.html" class="dropdown-item">My Profile</a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="post-job-card">
+            <h1 class="page-title">Add a job posting</h1>
+            <form id="postJobForm" class="job-post-form">
+                <!-- Job Title -->
+                <div class="form-section">
+                    <label class="form-label" for="jobTitle">Job Title</label>
+                    <div class="form-helper">Enter the position name</div>
+                    <input type="text" id="jobTitle" class="form-input" placeholder="Barista" required>
+                </div>
+                <hr class="form-divider">
+                <!-- Job Description -->
+                <div class="form-section job-desc-section">
+                    <div class="job-desc-grid">
+                        <div class="job-desc-labels">
+                            <label class="form-label">Job Description</label>
+                            <div class="form-helper">Enter details such as responsibilities, qualifications, salary, etc.</div>
+                        </div>
+                        <div class="job-desc-fields">
+                            <div class="desc-field">
+                                <span class="desc-label">About the Role</span>
+                                <textarea id="jobDesc" class="form-input" placeholder="Enter job description here" rows="3" required></textarea>
+                            </div>
+                            <div class="desc-field">
+                                <span class="desc-label">Qualifications</span>
+                                <textarea id="jobQual" class="form-input" placeholder="Enter qualifications needed here" rows="3"></textarea>
+                            </div>
+                            <div class="desc-field">
+                                <span class="desc-label">Salary Range</span>
+                                <div style="display: flex; align-items: center;">
+                                    <span style="font-size: 1.1rem; color: #888; margin-right: 0.5rem;">₱</span>
+                                    <input type="text" id="jobSalary" class="form-input" style="flex:1;" placeholder="250 / day or 19,000 / month">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="form-divider">
+                <!-- Job Type -->
+                <div class="form-section">
+                    <label class="form-label">Job Type</label>
+                    <div class="form-helper">Choose multiple options, if applicable.</div>
+                    <div class="job-type-options">
+                        <label><input type="checkbox" name="jobType" value="Full-Time"> Full-Time</label>
+                        <label><input type="checkbox" name="jobType" value="Part-Time"> Part-Time</label>
+                        <label><input type="checkbox" name="jobType" value="Gig"> Gig</label>
+                        <label><input type="checkbox" name="jobType" value="Contract"> Contract</label>
+                    </div>
+                </div>
+                <hr class="form-divider">
+                <!-- Job Location -->
+                <div class="form-section">
+                    <label class="form-label" for="jobLocation">Job Location</label>
+                    <div class="form-helper">Choose multiple options, if applicable.</div>
+                    <input type="text" id="jobLocation" class="form-input" placeholder="Metro Manila">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="create-job-btn">Create job posting</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="postConfirmModal">
+        <div class="modal-content">
+            <h2>Job Posted!</h2>
+            <p>Your job posting has been successfully created.</p>
+            <div class="modal-buttons">
+                <button class="confirm-btn" id="postConfirmBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="post-job.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHANDA - Disaster Recognition</title>
+    <link rel="stylesheet" href="dr.css">
+</head>
+
+<body>
+    <!-- Header with Navbar -->
+    <header class="header">
+        <div class="logo-title">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+
+        </div>
+
+        <!-- Hamburger button for mobile -->
+        <button class="hamburger" id="hamburger">&#9776;</button>
+
+        <nav class="navbar" id="navbar">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <a href="home.html"><img src="img/home.png" alt="">Home</a>
+            <a href="#" class="active"><img src="img/disaster.png" alt="">Disaster Recognition</a>
+            <a href="szl.html"><img src="img/locator.png" alt="">Safezone Locator</a>
+            <a href="checklist.html"><img src="img/checklist.png" alt="">Checklist</a>
+            <a href="hotlines.html"><img src="img/hotline.png" alt="">Hotlines</a>
+            <a href="cc.php"><img src="img/community.png" alt="">Community Corner</a>
+        </nav>
+    </header>
+    <!-- Back to Top Button -->
+    <button id="backToTop" title="Go to top">
+        <img src="img/up.png" alt="Back to top" />
+    </button>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header-section">
+            <h1 class="main-title">RECOGNIZE DISASTERS EARLY, STAY SAFE</h1>
+            <p class="subtitle">Knowing the warning signs of disasters can save lives. Click any box to see details.</p>
+        </div>
+
+        <div class="disaster-grid">
+            <!-- Earthquake -->
+            <div class="disaster-card">
+                <div class="disaster-image" style="background-image: url('img/earthquake.webp');"></div>
+                <div class="disaster-content">
+                    <h3 class="disaster-title">EARTHQUAKE</h3>
+                    <div class="disaster-info">
+                        <h4>Warning Signs:</h4>
+                        <ul>
+                            <li>Ground shaking or trembling</li>
+                            <li>Animals acting strangely</li>
+                            <li>Unusual sounds from buildings</li>
+                            <li>Small foreshocks</li>
+                            <li>Water level changes in wells</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flood -->
+            <div class="disaster-card">
+                <div class="disaster-image" style="background-image: url('img/flood.jpg');"></div>
+                <div class="disaster-content">
+                    <h3 class="disaster-title">FLOOD</h3>
+                    <div class="disaster-info">
+                        <h4>Warning Signs:</h4>
+                        <ul>
+                            <li>Heavy or prolonged rainfall</li>
+                            <li>Rising water levels in rivers</li>
+                            <li>Flash flood warnings</li>
+                            <li>Dam or levee failure alerts</li>
+                            <li>Rapidly flowing water</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire -->
+            <div class="disaster-card">
+                <div class="disaster-image" style="background-image: url('img/fire.jpg');"></div>
+                <div class="disaster-content">
+                    <h3 class="disaster-title">FIRE</h3>
+                    <div class="disaster-info">
+                        <h4>Warning Signs:</h4>
+                        <ul>
+                            <li>Smell of smoke</li>
+                            <li>Visible flames or glow</li>
+                            <li>Hot surfaces or doorknobs</li>
+                            <li>Crackling or popping sounds</li>
+                            <li>Smoke alarms sounding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typhoon -->
+            <div class="disaster-card">
+                <div class="disaster-image" style="background-image: url('img/typhoon.jpg');"></div>
+                <div class="disaster-content">
+                    <h3 class="disaster-title">TYPHOON</h3>
+                    <div class="disaster-info">
+                        <h4>Warning Signs:</h4>
+                        <ul>
+                            <li>Strong winds increasing</li>
+                            <li>Heavy rainfall patterns</li>
+                            <li>Weather warnings issued</li>
+                            <li>Barometric pressure drops</li>
+                            <li>Storm surge warnings</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="disaster-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn top-close">&times;</span>
+            <h3 class="modal-title"></h3>
+            <div class="modal-description">
+                <button class="close-btn bottom-close">&times;</button>
+            </div>
+            <button class="learn-more-btn">Learn More</button>
+        </div>
+    </div>
+    <script src="dr.js"></script>
+
+</body>
+
+</html>

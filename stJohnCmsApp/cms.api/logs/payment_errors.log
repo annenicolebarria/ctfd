@@ -1,0 +1,10 @@
+[2025-11-18 20:46:13] Fatal Error: Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php:202
+Stack trace:
+#0 C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php(202): mysqli_stmt->bind_param('iiiissssss', 325, 14955, 53, 'hmp hmp', 1, 'November 2025', 12321.0, '2025-11-18 20:4...', 'asdasda', 'uploads/payment...', 'Confirmed')
+#1 {main}
+  thrown in C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php on line 202
+[2025-11-18 20:46:20] Fatal Error: Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php:202
+Stack trace:
+#0 C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php(202): mysqli_stmt->bind_param('iiiissssss', 325, 14955, 53, 'hmp hmp', 1, 'November 2025', 12321.0, '2025-11-18 20:4...', 'asdasda', 'uploads/payment...', 'Confirmed')
+#1 {main}
+  thrown in C:\xampp\htdocs\stJohnCmsApp\cms.api\processWalkInPayment.php on line 202

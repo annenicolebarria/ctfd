@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHANDA - Know. Act. Survive.</title>
+    <link rel="stylesheet" href="home.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+</head>
+
+<body>
+    <!-- Header with Navbar -->
+    <header class="header">
+        <div class="logo-title">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+        </div>
+
+        <!-- Hamburger button for mobile -->
+        <button class="hamburger" id="hamburger">&#9776;</button>
+
+        <nav class="navbar" id="navbar">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <a href="#" class="active"><img src="img/home.png" alt="">Home</a>
+            <a href="dr.html"><img src="img/disaster.png" alt="">Disaster Recognition</a>
+            <a href="szl.html"><img src="img/locator.png" alt="">Safezone Locator</a>
+            <a href="checklist.html"><img src="img/checklist.png" alt="">Checklist</a>
+            <a href="hotlines.html"><img src="img/hotline.png" alt="">Hotlines</a>
+            <a href="cc.php"><img src="img/community.png" alt="">Community Corner</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Content -->
+    <main class="content">
+        <section class="left-section">
+            <div class="card">
+                <div id="map-container" class="map-img">
+                    <button id="clear-route" style="
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: transparent;
+            color: rgb(100, 12, 12);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        ">
+                        Reset Route
+                    </button>
+                </div>
+
+
+
+                <h2>SAFE ZONE LOCATOR</h2>
+                <p>Find evacuation centers, shelters, and hospitals near you.</p>
+                <div class="mini-maps">
+                    <img src="img/img1.jpg" alt="">
+                    <img src="img/img2.jpg" alt="">
+                    <img src="img/img3.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="card red">
+                <h2>COMMUNITY CORNER</h2>
+                <p>Space for sharing tips, stories and experiences.</p>
+            </div>
+        </section>
+
+        <section class="right-section">
+            <div class="card">
+                <h2>DISASTER RECOGNITION</h2>
+                <h3>How to recognize different types of disaster?</h3>
+                <p>Learn the signs and early warnings of disasters like floods, earthquakes, fires and even more.</p>
+            </div>
+
+            <div class="card red">
+                <h2>PREPAREDNESS CHECKLIST</h2>
+                <p>Download a checklist of items to include in your emergency kit.</p>
+            </div>
+
+            <div class="card">
+                <h2>HOTLINES</h2>
+                <p>Important emergency contact numbers</p>
+                <ul>
+                    <li>NDRRMC</li>
+                    <li>Red Cross</li>
+                    <li>Emergency</li>
+                    <li>Police</li>
+                </ul>
+            </div>
+            <section>
+                <div class="card red">
+                    <h2>About Us</h2>
+                    <p>
+                        We are students of Bachelor of Science in Computer Engineering (BS CPE) 1-1 from the Polytechnic
+                        University of the Philippines – Santa Maria, Bulacan Campus, under the guidance of Professor
+                        Mark
+                        Lee Sarmiento for the course Civic Welfare Training Service (CWTS) 1 during the Academic Year
+                        2025–2026.
+                    </p>
+                    <a href="about.html" class="see-more-btn">See More</a>
+                </div>
+            </section>
+
+            <style>
+                .see-more-btn {
+                    display: inline-block;
+                    margin-top: 10px;
+                    background: white;
+                    color: #f44336;
+                    text-decoration: none;
+                    padding: 8px 14px;
+                    border-radius: 6px;
+                    font-weight: bold;
+                    transition: 0.2s;
+                }
+
+                .see-more-btn:hover {
+                    background: #ffe6e6;
+                }
+            </style>
+
+
+            <!-- Back to Top Button -->
+            <button id="backToTop" title="Go to top">
+                <img src="img/up.png" alt="Back to top" />
+            </button>
+
+
+    </main>
+    <script src="home.js"></script>
+
+
+</body>
+
+</html>

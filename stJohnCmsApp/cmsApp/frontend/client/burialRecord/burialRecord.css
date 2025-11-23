@@ -1,0 +1,314 @@
+:root {
+    --gold: #EFBF04;
+    --dark-gold: #ac8f1d;
+    --black: #000;
+    --white: #fff;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--light-bg);
+    color: #333;
+    margin: 0;
+    padding-top: 70px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background-color: var(--gold) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar .nav-link {
+    color: var(--black) !important;
+    font-weight: 500;
+}
+
+.navbar .nav-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.navbar-toggler {
+    border-color: var(--dark-gold);
+}
+
+/* ===== Page Layout ===== */
+main {
+    flex-grow: 1;
+    padding: 2rem 1rem;
+}
+
+/* ===== Card Styles ===== */
+.card {
+    background-color: var(--white);
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+
+.burial-record h2 {
+    text-align: center;
+    font-weight: 700;
+    color: var(--black);
+}
+
+/* ===== Search Filters ===== */
+#searchCollapse {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+#searchCollapse .form-label {
+    font-weight: 600;
+}
+
+#clearBtn {
+    background-color: var(--gold);
+    border: none;
+    color: var(--black);
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+#clearBtn:hover {
+    background-color: var(--dark-gold);
+}
+
+/* ===== Burial Table ===== */
+.table {
+    width: 100%;
+    margin-top: 10px;
+    background-color: var(--white);
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: var(--gold);
+    color: var(--black);
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 2px solid #ddd;
+}
+
+.table tbody td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.table tbody tr:hover {
+    background-color: #fffbe6;
+}
+
+/* ===== Modal ===== */
+.modal-content {
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background-color: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+}
+
+#pdf-canvas {
+    border: 1px solid #ddd;
+    width: 100%;
+    height: auto;
+    margin: 10px auto;
+    display: block;
+}
+
+/* PDF controls */
+#pdfControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#pdfControls button {
+    background-color: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+#pdfControls button:hover {
+    background-color: var(--dark-gold);
+}
+
+/* ===== Burial Request Modal ===== */
+#burialRequestModal .modal-body {
+    background-color: #fafafa;
+}
+
+#burialRequestModal label {
+    font-weight: 600;
+}
+
+#burialRequestModal .form-text {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+#submitBurialRequest {
+    background-color: var(--gold);
+    color: var(--black);
+    border: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+#submitBurialRequest:hover {
+    background-color: var(--dark-gold);
+}
+
+/* ===== Footer ===== */
+.footer {
+    background-color: var(--gold);
+    color: var(--black);
+    padding: 1rem 0;
+    font-weight: 500;
+}
+
+.footer a {
+    color: var(--black);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        background-color: var(--gold);
+        padding: 1rem;
+        border-radius: 0.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #searchCollapse .col-md-6,
+    #searchCollapse .col-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+
+    #searchCollapse .col-md-6,
+    #searchCollapse .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .table th,
+    .table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+/* ===== View Button Style ===== */
+.btn-view-doc {
+    background-color: var(--gold);
+    color: var(--black);
+    border: none;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-view-doc:hover {
+    background-color: var(--dark-gold);
+    transform: scale(1.05);
+    color: var(--black);
+}
+
+/* ===== Status Badge Styles ===== */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: capitalize;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.status-confirmed {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-default {
+    background-color: #e2e3e5;
+    color: #383d41;
+    border: 1px solid #d6d8db;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+    color: #fff;
+}
+
+.status-pending {
+    background-color: #6c757d;
+}
+
+/* Gray */
+.status-buried {
+    background-color: #28a745;
+}
+
+/* Green */
+.status-exhumed {
+    background-color: #17a2b8;
+}
+
+/* Blue */
+.status-archived {
+    background-color: #ffc107;
+}
+
+/* Yellow */
+.status-deleted {
+    background-color: #dc3545;
+}
+
+/* Red */

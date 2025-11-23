@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHANDA - Know. Act. Survive.</title>
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="about.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffaf9;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        main {
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1,
+        h2 {
+            color: #800000;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        ul {
+            margin-left: 25px;
+        }
+
+        .member-list {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .supervision {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #800000;
+            font-size: 18px;
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: none;
+            padding: 0;
+            width: 50px;
+            height: 50px;
+        }
+
+        #backToTop img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        #backToTop:hover img {
+            transform: translateY(-2px);
+        }
+
+        .header {
+            background: #800000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            transition: 0.3s;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .navbar a img {
+            width: 47px;
+            height: 40px;
+            transition: filter 0.3s;
+        }
+
+        .navbar a.active,
+        .navbar a:hover {
+            background: #fffaeb;
+            color: #a40000;
+        }
+
+        .navbar a.active img,
+        .navbar a:hover img {
+            filter: brightness(0) saturate(100%) invert(15%) sepia(92%) saturate(3367%) hue-rotate(356deg) brightness(93%) contrast(96%);
+        }
+
+        .hamburger,
+        .close-btn {
+            display: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: none;
+            z-index: 3000;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+                margin-left: auto;
+            }
+
+            .navbar {
+                position: fixed;
+                top: 0;
+                right: -250px;
+                width: 250px;
+                height: 100%;
+                background: #800000;
+                flex-direction: column;
+                padding-top: 60px;
+                gap: 10px;
+                transition: right 0.3s ease;
+                z-index: 2000;
+            }
+
+            .navbar.active {
+                right: 0;
+            }
+
+            .navbar a {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+                color: #fff;
+                text-align: left;
+            }
+
+            .navbar a img {
+                width: 30px;
+                height: 25px;
+                margin-right: 10px;
+                vertical-align: middle;
+            }
+
+            .close-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 80px;
+            }
+
+            .navbar a {
+                font-size: 11px;
+                padding: 5px 6px;
+            }
+
+            .navbar a img {
+                width: 28px;
+                height: 25px;
+            }
+
+            h1,
+            h2 {
+                font-size: 22px;
+            }
+
+            .supervision {
+                font-size: 16px;
+            }
+
+            .member-list {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-title">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger">&#9776;</button>
+
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <a href="#" class="active"><img src="img/home.png" alt="">Home</a>
+            <a href="dr.html"><img src="img/disaster.png" alt="">Disaster Recognition</a>
+            <a href="szl.html"><img src="img/locator.png" alt="">Safezone Locator</a>
+            <a href="checklist.html"><img src="img/checklist.png" alt="">Checklist</a>
+            <a href="hotlines.html"><img src="img/hotline.png" alt="">Hotlines</a>
+            <a href="cc.php"><img src="img/community.png" alt="">Community Corner</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h1>About Us</h1>
+            <p>We are students of Bachelor of Science in Computer Engineering (BS CPE) 1-1 from the Polytechnic
+                University of the Philippines – Santa Maria, Bulacan Campus, under the guidance of Professor Mark
+                Lee Sarmiento for the course Civic Welfare Training Service (CWTS) 1 during the Academic Year
+                2025–2026.</p>
+            <p>This project, <strong>iHANDA</strong>, was created as part of our CWTS 1 module focused on Disaster Risk
+                Reduction and Management (DRRM). It reflects our commitment to using technology for the benefit of our
+                community — promoting safety, awareness, and preparedness through innovation.</p>
+        </section>
+
+        <section id="purpose">
+            <h2>Our Purpose</h2>
+            <p>The iHANDA website aims to educate and assist individuals in understanding disaster preparedness. It
+                serves as an accessible platform that provides:</p>
+            <ul>
+                <li><strong>Disaster Recognition</strong> – Learn how to identify early warning signs of earthquakes,
+                    floods, fires, and typhoons.</li>
+                <li><strong>Safe Zone Locator</strong> – Find nearby evacuation centers, hospitals, and fire stations in
+                    Santa Maria, Bulacan.</li>
+                <li><strong>Preparedness Checklist</strong> – Track your emergency kit items and ensure readiness before
+                    disasters strike.</li>
+                <li><strong>Hotlines</strong> – Quick access to national and local emergency contact numbers.</li>
+                <li><strong>Community Corner</strong> – A digital space for sharing stories, tips, and experiences about
+                    disaster response.</li>
+            </ul>
+        </section>
+
+        <section id="mission">
+            <h2>Our Mission</h2>
+            <p>To empower communities through technology by providing reliable, easy-to-use, and practical tools for
+                disaster preparedness and safety awareness.</p>
+        </section>
+
+        <section id="vision">
+            <h2>Our Vision</h2>
+            <p>A community that is alert, informed, and resilient, equipped with knowledge and tools to respond
+                effectively in times of crisis.</p>
+        </section>
+
+        <!-- DO NOT REMOVE BELOW -->
+        <section id="members">
+            <h2>Our Section: BS CPE 1-1</h2>
+            <p><strong>Led by & Developed by:</strong> Chenna-Marie Velasco</p>
+            <div class="member-list">
+               Adena, Realyn I.
+Alvarez, Jas D.
+Bataller, Regiena Sofia G.
+Bendong, Wayne Andrei M.
+Bernardo, Josleah Colline C.
+Cortel, Paula Nicole T.
+Cruz, Ayesha Alimel C.
+Cruz, Shan Ren B.
+David, John Carlos
+De Castro, Ashton Earl S.
+De Castro, Carl Kinjie E.
+Deimos, Cyrus M.
+Del Rosario, Walter R.
+Dizon, Emmanuel James L.
+Dolar, Carl Lawrence A.
+Dungao, Yvan Khaeloff D.R.
+Estudillo, Patrick Ignacius D.
+Fernandez, Rommel M.
+Florentino, Jazmiel A.
+Fortaleza, John Christian B.
+Genon, Jomari M.
+German, Cherie R.
+Hernandez, Catrina S.D.
+Leal, Queenie Katrina Paula M.
+Lee, Wish B.
+Legaspi, K-net Rafael G.
+Lipana, Cedrick E.
+Luciano, Renzo M.
+Macatuggal, Angelen M.
+Mamayson, Gabriel Luiz P.
+Manahan, Marky Q.
+Mantes, John Renz B.
+Marcos, Jhian M.
+Marzoña, Keisser Andrei C.
+Mateo, Johnly D.C.
+Meman, Fernan Brian B.
+Miday, Shenalyn A.
+Miranda, Pearl Jazmine M.
+Ocampo, Prince Jacob D.C.
+Ong, Rhianne Carla
+Ramirez, Kent Xymond B.
+Reduban, Gabriel Alexis L.
+Samar, Marc Limuel G.
+San Pedro, King Einghel P.
+Santiago, Alori Gail R.
+Sarmiento, Angelica Mae G.
+Sarmiento, Ma. Lorraine C.
+Salvador, Laura Marie C.
+Santos, Manuel Edrian D.C.
+Tada, Miriya Mari G.
+Tañedo, Khyle Edrick C.
+Teodoro, Rhian Janelle O.
+Valdez, Alexia Dwayne F.
+Valenzuela, Michaela Chloe S.
+Velasco, Chenna-Marie B.
+Villafuerte, Meynard E.
+            </div>
+            <p class="supervision">Under the supervision of Prof. Mark Lee Sarmiento</p>
+        </section>
+    </main>
+
+    <button id="backToTop" title="Go to top">
+        <img src="img/up.png" alt="Back to top">
+    </button>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navbar = document.getElementById('navbar');
+        const closeBtn = document.getElementById('close-btn');
+        const backToTopBtn = document.getElementById("backToTop");
+
+        hamburger.addEventListener('click', () => {
+            navbar.classList.add('active');
+            hamburger.style.display = 'none';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            navbar.classList.remove('active');
+            hamburger.style.display = 'block';
+        });
+
+        window.addEventListener("scroll", () => {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        });
+
+        backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+
+</body>
+
+</html>

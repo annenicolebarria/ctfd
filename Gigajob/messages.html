@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig-a-Job - Messages</title>
+    <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="img/box_white.png" alt="Gig-a-Job Logo" class="logo-icon">
+                    <span class="logo-text">Gig-a-Job</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="messages.html" class="nav-link active">Messages</a>
+                <a href="saved-jobs.html" class="nav-link">Saved Jobs</a>
+                <a href="profile.html" class="nav-link">My Profile</a>
+                <a href="post-job.html" class="nav-link">Post a Job</a>
+            </div>
+            <div class="nav-right">
+                <div class="settings-dropdown-container">
+                    <button class="settings-button" id="settingsDropdownBtn">
+                        <img src="img/settings.png" alt="Settings" class="settings-icon">
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <a href="profile.html" class="dropdown-item">My Profile</a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-container">
+            <div class="messages-grid">
+                <!-- Left Panel: Messages List -->
+                <div class="left-panel">
+                    <div class="messages-card">
+                        <h2 class="messages-title">Messages</h2>
+                        <!-- Messages will be loaded dynamically by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Center Panel: Chat View -->
+                <div class="center-panel">
+                    <div class="chat-header">
+                        <h2></h2>
+                    </div>
+
+                    <div class="chat-messages">
+                        <!-- Messages will be loaded dynamically -->
+                    </div>
+
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Write your message...">
+                        <button class="send-button">Send</button>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Applications -->
+                <div class="right-panel">
+                    <div class="applications-card">
+                        <h2 class="applications-title">Applications</h2>
+                        <!-- Applications will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="messages.js"></script>
+</body>
+</html>

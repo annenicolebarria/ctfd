@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig-a-Job - Apply</title>
+    <link rel="stylesheet" href="apply.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="img/box_white.png" alt="Gig-a-Job Logo" class="logo-icon">
+                    <span class="logo-text">Gig-a-Job</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+                <a href="saved-jobs.html" class="nav-link">Saved Jobs</a>
+                <a href="profile.html" class="nav-link">My Profile</a>
+                <a href="post-job.html" class="nav-link">Post a Job</a>
+            </div>
+            <div class="nav-right">
+                <div class="settings-dropdown-container">
+                    <button class="settings-button" id="settingsDropdownBtn">
+                        <img src="img/settings.png" alt="Settings" class="settings-icon">
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <a href="profile.html" class="dropdown-item">My Profile</a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-container">
+            <div class="application-grid">
+                <div class="left-panel">
+                    <div class="review-card">
+                        <h2 class="review-title">Review your application</h2>
+                        <p class="review-subtitle">Check if all details are correct.</p>
+
+                        <form class="application-form">
+                            <div class="form-group">
+                                <label for="resume">Select a Resume</label>
+                                <select id="resume" class="form-select">
+                                    <option>John_Doe_Resume.PDF</option>
+                                    <option>Resume_Updated.PDF</option>
+                                    <option>My_CV.PDF</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cover-letter">Cover Letter</label>
+                                <select id="cover-letter" class="form-select">
+                                    <option>None</option>
+                                    <option>Cover_Letter_Template.PDF</option>
+                                    <option>Custom_Cover_Letter.PDF</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact">Contact Number</label>
+                                <input type="tel" id="contact" class="form-input" value="0987 654 3210">
+                            </div>
+
+                            <button type="submit" class="submit-button">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="job-summary-card">
+                        <h2 class="job-title">Cashier</h2>
+                        <p class="company-name">Starbucks Philippines</p>
+
+                        <div class="job-summary-section">
+                            <h3>Job Summary:</h3>
+                            <p>As a Starbucks Crew/Barista, you will provide friendly, high-quality service to customers while preparing and serving beverages and food items according to Starbucks standards. You will be part of a team that creates a welcoming environment and ensures a positive customer experience.</p>
+                        </div>
+
+                        <div class="job-responsibilities-section">
+                            <h3>Key Responsibilities:</h3>
+                            <ul>
+                                <li>Prepare and serve Starbucks beverages (coffee, tea, and other drinks) according to company recipes and standards.</li>
+                                <li>Greet customers warmly and provide excellent customer service.</li>
+                                <li>Handle cash register transactions accurately and efficiently.</li>
+                                <li>Maintain cleanliness and organization of the store, including workstations, dining area, and equipment.</li>
+                            </ul>
+                        </div>
+
+                        <button class="see-more-button">
+                            See full job description
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F29D38" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2>Application Submitted Successfully!</h2>
+            <p>Your application has been sent to the employer. You can track your application status in the Messages section.</p>
+            <div class="modal-buttons">
+                <button class="ok-btn" id="okBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="apply.js"></script>
+</body>
+</html>

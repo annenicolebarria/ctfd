@@ -1,0 +1,62 @@
+# Git Configuration for PLMUN Lost and Found Platform
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*~
+*.swp
+*.swo
+
+# Ignore uploads (user-generated content)
+uploads/*
+!uploads/.gitkeep
+
+# Ignore configuration files with sensitive data
+config/database.php
+config/config.php
+
+# Keep example configuration files
+!config/database.example.php
+!config/config.example.php
+
+# Ignore logs
+*.log
+logs/*
+!logs/.gitkeep
+
+# Ignore temporary files
+temp/*
+tmp/*
+cache/*
+
+# Ignore vendor dependencies (if using Composer)
+vendor/
+composer.lock
+
+# Ignore node modules (if using npm)
+node_modules/
+package-lock.json
+
+# Ignore OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore IDE files
+.phpintel/
+*.sublime-project
+*.sublime-workspace
+
+# Keep important empty directories
+!.gitkeep

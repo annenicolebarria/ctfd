@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fdfaf3;
+    color: #111;
+}
+
+.header {
+    background: #800000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;
+
+}
+
+.logo {
+    width: 150px;
+    margin-right: 90px;
+    transition: 0.3s;
+}
+
+.title-text h1 {
+    font-size: 28px;
+    color: #fff;
+    margin: 0;
+}
+
+.title-text p {
+    font-size: 14px;
+    color: #eee;
+    letter-spacing: 1px;
+}
+
+.navbar {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.navbar a img {
+    width: 47px;
+    height: 40px;
+    transition: filter 0.3s;
+}
+
+.navbar a.active,
+.navbar a:hover {
+    background: #fffaeb;
+    color: #a40000;
+}
+
+.navbar a.active img,
+.navbar a:hover img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(92%) saturate(3367%) hue-rotate(356deg) brightness(93%) contrast(96%);
+}
+
+.content {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+
+}
+
+.left-section,
+.right-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card.red {
+    background: #a40000;
+    color: #fff;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: normal;
+    color: #333;
+}
+
+.card p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.card ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.card ul li {
+    margin-bottom: 6px;
+}
+
+.map-img {
+    width: 100%;
+    height: 350px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.mini-maps {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+}
+
+.mini-maps img {
+    width: 30%;
+    border-radius: 5px;
+    min-width: 80px;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    background: none;
+
+    border: none;
+    cursor: pointer;
+    display: none;
+
+    padding: 0;
+    width: 50px;
+
+    height: 50px;
+}
+
+#backToTop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+#backToTop:hover img {
+    transform: translateY(-2px);
+    /* hover effect */
+}
+
+
+
+
+/* Hide hamburger and close button on desktop/laptop */
+.hamburger,
+.close-btn {
+    display: none;
+}
+
+/* Laptop screens */
+@media (max-width: 1200px) {
+    .logo {
+        width: 130px;
+        margin-right: 50px;
+    }
+
+    .navbar a img {
+        width: 40px;
+        height: 35px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card h3 {
+        font-size: 15px;
+    }
+}
+
+/* Tablet screens */
+@media (max-width: 992px) {
+    .logo {
+        width: 120px;
+        margin-right: 30px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .navbar a img {
+        width: 36px;
+        height: 32px;
+    }
+
+    .map-img {
+        height: 300px;
+    }
+
+    .mini-maps img {
+        width: 45%;
+    }
+}
+
+.close-btn {
+    display: none;
+    /* hidden by default */
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    z-index: 3001;
+}
+
+
+/* Hamburger button */
+.hamburger {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+
+    z-index: 3000;
+
+}
+
+/* Show hamburger on mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* Sidebar navbar hidden by default */
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+
+        width: 250px;
+        height: 100%;
+        background: #800000;
+        flex-direction: column;
+        padding-top: 60px;
+
+        gap: 10px;
+        transition: right 0.3s ease;
+        z-index: 2000;
+    }
+
+    /* Show sidebar when active */
+    .navbar.active {
+        right: 0;
+    }
+
+    .navbar a {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 14px;
+        color: #fff;
+        text-align: left;
+    }
+
+    .navbar a img {
+        width: 30px;
+        height: 25px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+}
+
+/* Small Mobile screens  */
+@media (max-width: 480px) {
+    .logo {
+        width: 80px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+
+    .navbar a img {
+        width: 28px;
+        height: 25px;
+    }
+
+    .map-img {
+        height: 200px;
+    }
+
+    .mini-maps img {
+        width: 100%;
+    }
+
+    .card h2 {
+        font-size: 16px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+}

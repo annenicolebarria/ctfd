@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektrik Eel Festival - Authentication</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- EmailJS (no server needed) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .electric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, transparent 79px, rgba(0, 255, 157, 0.03) 80px, transparent 81px),
+                linear-gradient(180deg, transparent 79px, rgba(0, 255, 157, 0.03) 80px, transparent 81px);
+            background-size: 80px 80px;
+            z-index: 0;
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 80px 80px; }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #00FF9D;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-name {
+            color: #00FF9D;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid #00FF9D;
+            color: #00FF9D;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #00FF9D;
+            color: #000;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            margin: 120px auto 60px;
+            padding: 0 20px;
+        }
+
+        .auth-container, .ticket-container {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.1) 0%, rgba(0, 0, 0, 0.9) 100%);
+            border: 2px solid rgba(0, 255, 157, 0.3);
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 255, 157, 0.2);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            color: #00FF9D;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #00FF9D;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #00FF9D;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: #00FF9D;
+            border: none;
+            color: #000;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #00D4FF;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #00FF9D;
+            color: #00FF9D;
+        }
+
+        .btn-secondary:hover {
+            background: #00FF9D;
+            color: #000;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .toggle-form a {
+            color: #00FF9D;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            color: #ff5555;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 157, 0.2);
+            border: 1px solid rgba(0, 255, 157, 0.5);
+            color: #00FF9D;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .ticket-summary {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid rgba(0, 255, 157, 0.3);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 24px;
+            font-family: 'Orbitron', sans-serif;
+            color: #00FF9D;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 255, 157, 0.2);
+            border: 1px solid #00FF9D;
+            color: #00FF9D;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #00FF9D;
+            color: #000;
+        }
+
+        .quantity-display {
+            font-size: 24px;
+            font-family: 'Orbitron', sans-serif;
+            color: #00FF9D;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .purchase-success {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .purchase-success h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            color: #00FF9D;
+            margin-bottom: 20px;
+        }
+
+        .purchase-success p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+         /* Tablet (768px - 1023px) */
+        @media (max-width: 1023px) {
+            .header-content {
+                padding: 15px 30px;
+            }
+
+            .container {
+                margin: 100px auto 50px;
+                max-width: 480px;
+            }
+
+            .auth-container, .ticket-container {
+                padding: 40px 35px;
+            }
+
+            h2 {
+                font-size: 32px;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* Mobile (320px - 767px) */
+        @media (max-width: 767px) {
+            .header-content {
+                padding: 12px 20px;
+            }
+
+            .logo {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+
+            .user-info {
+                gap: 10px;
+            }
+
+            .user-name {
+                font-size: 11px;
+                display: none;
+            }
+
+            .btn-logout {
+                padding: 6px 12px;
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                margin: 80px auto 40px;
+                max-width: 100%;
+                padding: 0 15px;
+            }
+
+            .auth-container, .ticket-container {
+                padding: 30px 25px;
+                border-radius: 8px;
+            }
+
+            h2 {
+                font-size: 26px;
+                letter-spacing: 2px;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            label {
+                font-size: 12px;
+                margin-bottom: 6px;
+            }
+
+            input, select {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 15px;
+                font-size: 12px;
+                letter-spacing: 1.5px;
+            }
+
+            .toggle-form {
+                font-size: 12px;
+                margin-top: 15px;
+            }
+
+            .error-message, .success-message {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .ticket-summary {
+                padding: 15px;
+                margin-bottom: 25px;
+            }
+
+            .summary-row {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            .summary-row.total {
+                font-size: 20px;
+                padding-top: 12px;
+                margin-top: 12px;
+            }
+
+            .quantity-control {
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .quantity-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .quantity-display {
+                font-size: 20px;
+                min-width: 35px;
+            }
+
+            .purchase-success {
+                padding: 30px 15px;
+            }
+
+            .purchase-success h3 {
+                font-size: 24px;
+                margin-bottom: 15px;
+            }
+
+            .purchase-success p {
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 12px;
+            }
+        }
+
+        /* Small Mobile (320px - 480px) */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 16px;
+                letter-spacing: 1px;
+            }
+
+            h2 {
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+
+            .auth-container, .ticket-container {
+                padding: 25px 20px;
+            }
+
+            input, select {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 11px;
+            }
+
+            .summary-row.total {
+                font-size: 18px;
+            }
+
+            .quantity-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .quantity-display {
+                font-size: 18px;
+            }
+
+            .purchase-success h3 {
+                font-size: 20px;
+            }
+
+            .purchase-success p {
+                font-size: 13px;
+            }
+        }
+
+        /* Landscape Mobile */
+        @media (max-width: 767px) and (orientation: landscape) {
+            .container {
+                margin: 70px auto 30px;
+            }
+
+            .auth-container, .ticket-container {
+                padding: 25px 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="electric-bg"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">ELEKTRIK EEL</div>
+            <div class="user-info hidden" id="userInfo">
+                <span class="user-name">Welcome, <span id="userName"></span></span>
+                <button class="btn-logout" id="logoutBtn">LOGOUT</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+      <!-- Login Form -->
+<div class="auth-container" id="loginForm">
+    <h2>LOGIN</h2>
+    <div class="error-message" id="loginError"></div>
+    <form id="loginFormElement">
+        <div class="form-group">
+            <label>EMAIL</label>
+            <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" id="loginPassword" required>
+        </div>
+        <button type="submit" class="btn">LOGIN</button>
+    </form>
+
+    <div class="toggle-form">
+        <a id="forgotPasswordLink">Forgot Password?</a>
+    </div>
+
+    <div class="toggle-form">
+        Don't have an account? <a id="showSignup">Sign Up</a>
+    </div>
+</div>
+
+<!-- Forgot Password Form -->
+<div class="auth-container hidden" id="forgotPasswordForm">
+    <h2>RESET PASSWORD</h2>
+    <div class="error-message" id="forgotError"></div>
+    <div class="success-message" id="forgotSuccess"></div>
+    <form id="forgotPasswordElement">
+        <div class="form-group">
+            <label>REGISTERED EMAIL</label>
+            <input type="email" id="forgotEmail" required placeholder="Enter your registered email">
+        </div>
+        <button type="submit" class="btn">SEND RESET LINK</button>
+        <button type="button" class="btn btn-secondary" id="backToLogin">BACK</button>
+    </form>
+</div>
+
+
+        <!-- Signup Form -->
+        <div class="auth-container hidden" id="signupForm">
+            <h2>SIGN UP</h2>
+            <div class="error-message" id="signupError"></div>
+            <div class="success-message" id="signupSuccess"></div>
+            <form id="signupFormElement">
+                <div class="form-group">
+                    <label>FULL NAME</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label>EMAIL</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" id="signupPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>CONFIRM PASSWORD</label>
+                    <input type="password" id="signupConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn">SIGN UP</button>
+            </form>
+            <div class="toggle-form">
+                Already have an account? <a id="showLogin">Login</a>
+            </div>
+        </div>
+
+        <!-- Ticket Purchase Form -->
+        <div class="ticket-container hidden" id="ticketForm">
+            <h2>BUY TICKETS</h2>
+            <div class="error-message" id="ticketError"></div>
+            
+            <form id="ticketFormElement">
+                <div class="form-group">
+                    <label>SELECT SHOW</label>
+                    <select id="showSelect" required>
+                        <option value="">Choose a show...</option>
+                        <option value="brisbane">BRISBANE - Dec 19th (The Family)</option>
+                        <option value="sydney">SYDNEY - Dec 20th (S.A.S.H)</option>
+                        <option value="melbourne">MELBOURNE - Dec 21st (New Guernica)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>TICKET TYPE</label>
+                    <select id="ticketType" required>
+                        <option value="">Choose ticket type...</option>
+                        <option value="129">Early Bird - $129</option>
+                        <option value="159">At the Door - $159</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>QUANTITY</label>
+                    <div class="quantity-control">
+                        <button type="button" class="quantity-btn" id="decreaseQty">-</button>
+                        <span class="quantity-display" id="quantity">1</span>
+                        <button type="button" class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                </div>
+
+                <div class="ticket-summary">
+                    <div class="summary-row">
+                        <span>Ticket Price:</span>
+                        <span id="ticketPrice">$0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Quantity:</span>
+                        <span id="summaryQty">1</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>TOTAL:</span>
+                        <span id="totalPrice">$0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">PURCHASE TICKETS</button>
+                <button type="button" class="btn btn-secondary" id="backToTickets">BACK</button>
+            </form>
+        </div>
+
+        <!-- Purchase Success -->
+        <div class="ticket-container hidden" id="purchaseSuccess">
+            <div class="purchase-success">
+                <h3> PURCHASE SUCCESSFUL!</h3>
+                <p>Your tickets have been confirmed!</p>
+                <p><strong>Order Details:</strong></p>
+                <p id="orderDetails"></p>
+                <p>A confirmation email has been sent to your registered email address.</p>
+                <button class="btn" id="buyMoreTickets">BUY MORE TICKETS</button>
+<button class="btn btn-secondary" id="goHomeBtn">GO BACK HOME</button>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMailto(to, subject, body) {
+    const href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const $a = $('<a style="display:none"></a>').attr('href', href).appendTo('body');
+    $a[0].click();
+    setTimeout(() => $a.remove(), 500);
+}
+        $(document).ready(function() {
+            let currentUser = null;
+            let users = JSON.parse(localStorage.getItem('elektrikEelUsers')) || [];
+            let quantity = 1;
+
+            // Check if user is already logged in
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                currentUser = JSON.parse(loggedInUser);
+                showTicketForm();
+            }
+
+            // Toggle between login and signup
+            $('#showSignup').click(function() {
+                $('#loginForm').addClass('hidden');
+                $('#signupForm').removeClass('hidden');
+                clearMessages();
+            });
+
+            $('#showLogin').click(function() {
+                $('#signupForm').addClass('hidden');
+                $('#loginForm').removeClass('hidden');
+                clearMessages();
+            });
+// Generate unique transaction ID
+function generateTransactionId() {
+    const datePart = new Date().toISOString().slice(0,10).replace(/-/g,'');
+    const randomPart = Math.random().toString(36).substr(2, 5).toUpperCase();
+    return `EE-${datePart}-${randomPart}`;
+}
+
+            // Signup handler
+            $('#signupFormElement').submit(function(e) {
+                e.preventDefault();
+                const name = $('#signupName').val().trim();
+                const email = $('#signupEmail').val().trim().toLowerCase();
+                const password = $('#signupPassword').val();
+                const confirmPassword = $('#signupConfirmPassword').val();
+
+                // Validation
+                if (password !== confirmPassword) {
+                    showError('#signupError', 'Passwords do not match!');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showError('#signupError', 'Password must be at least 6 characters!');
+                    return;
+                }
+
+                // Check if user already exists
+                if (users.find(u => u.email === email)) {
+                    showError('#signupError', 'Email already registered!');
+                    return;
+                }
+
+                // Create new user
+                const newUser = { name, email, password };
+                users.push(newUser);
+                localStorage.setItem('elektrikEelUsers', JSON.stringify(users));
+
+                showSuccess('#signupSuccess', 'Account created successfully! Please login.');
+                setTimeout(() => {
+                    $('#showLogin').click();
+                }, 2000);
+            });
+
+            // Login handler
+            $('#loginFormElement').submit(function(e) {
+                e.preventDefault();
+                const email = $('#loginEmail').val().trim().toLowerCase();
+                const password = $('#loginPassword').val();
+
+                const user = users.find(u => u.email === email && u.password === password);
+
+               if (user) {
+    currentUser = user;
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    window.location.href = "index.html"; // redirect to home after login
+} else {
+    showError('#loginError', 'Invalid email or password!');
+}
+
+            });
+
+            // Logout handler
+            $('#logoutBtn').click(function() {
+                localStorage.removeItem('currentUser');
+                currentUser = null;
+                location.reload();
+            });
+
+            // Quantity controls
+            $('#increaseQty').click(function() {
+                if (quantity < 10) {
+                    quantity++;
+                    updateQuantity();
+                }
+            });
+
+            $('#decreaseQty').click(function() {
+                if (quantity > 1) {
+                    quantity--;
+                    updateQuantity();
+                }
+            });
+
+            // Update price when ticket type changes
+            $('#ticketType').change(function() {
+                updatePrice();
+            });
+
+            // Ticket purchase handler
+            $('#ticketFormElement').submit(function(e) {
+                e.preventDefault();
+                const show = $('#showSelect option:selected').text();
+                const ticketType = $('#ticketType option:selected').text();
+                const price = $('#ticketType').val();
+
+                if (!show || !price) {
+                    showError('#ticketError', 'Please select show and ticket type!');
+                    return;
+                }
+
+                const total = parseInt(price) * quantity;
+
+              // Generate unique transaction ID
+const transactionId = generateTransactionId();
+
+// Show success message with Transaction ID
+$('#orderDetails').html(`
+    <strong>Transaction ID:</strong> ${transactionId}<br>
+    Show: ${show}<br>
+    Ticket Type: ${ticketType}<br>
+    Quantity: ${quantity}<br>
+    Total Paid: $${total}
+`);
+// Email the ticket details to the logged-in user
+const emailSubject = 'Festival Ticket Confirmation';
+const emailBody = `
+Hi ${currentUser.name},
+
+Your Elektrik Eel Festival ticket purchase has been confirmed!
+
+Transaction ID: ${transactionId}
+Show: ${show}
+Ticket Type: ${ticketType}
+Quantity: ${quantity}
+Total Paid: $${total}
+Date: ${new Date().toLocaleString()}
+
+See you at the festival!
+- Elektrik Eel Team
+`;
+
+// Send email to the user's registered email
+sendMailto(currentUser.email, emailSubject, emailBody);
+
+// Optional: save transaction history
+const transactions = JSON.parse(localStorage.getItem('eelTransactions')) || [];
+transactions.push({
+    id: transactionId,
+    user: currentUser.name,
+    show,
+    ticketType,
+    quantity,
+    total,
+    date: new Date().toLocaleString()
+});
+localStorage.setItem('eelTransactions', JSON.stringify(transactions));
+
+
+                $('#ticketForm').addClass('hidden');
+                $('#purchaseSuccess').removeClass('hidden');
+
+                // Reset form
+                $('#ticketFormElement')[0].reset();
+                quantity = 1;
+                updateQuantity();
+            });
+
+            // Buy more tickets
+            $('#buyMoreTickets').click(function() {
+                $('#purchaseSuccess').addClass('hidden');
+                $('#ticketForm').removeClass('hidden');
+            });
+// Go back home
+$('#goHomeBtn').click(function() {
+    window.location.href = "index.html"; // change to your actual home page if different
+});
+
+            // Back button → Go back home
+$('#backToTickets').click(function() {
+    window.location.href = "index.html"; // redirect to your homepage
+});
+
+
+            // Helper functions
+            function showTicketForm() {
+                $('#loginForm, #signupForm').addClass('hidden');
+                $('#ticketForm').removeClass('hidden');
+                $('#userInfo').removeClass('hidden');
+                $('#userName').text(currentUser.name);
+            }
+
+            function updateQuantity() {
+                $('#quantity, #summaryQty').text(quantity);
+                updatePrice();
+            }
+
+            function updatePrice() {
+                const price = parseInt($('#ticketType').val()) || 0;
+                const total = price * quantity;
+                $('#ticketPrice').text('$' + price);
+                $('#totalPrice').text('$' + total);
+            }
+
+            function showError(selector, message) {
+                $(selector).text(message).slideDown();
+                setTimeout(() => $(selector).slideUp(), 4000);
+            }
+
+            function showSuccess(selector, message) {
+                $(selector).text(message).slideDown();
+            }
+
+            function clearMessages() {
+                $('.error-message, .success-message').hide();
+            }
+        });
+        // Forgot Password flow
+$('#forgotPasswordLink').click(function() {
+    $('#loginForm').addClass('hidden');
+    $('#forgotPasswordForm').removeClass('hidden');
+    clearMessages();
+});
+
+$('#backToLogin').click(function() {
+    $('#forgotPasswordForm').addClass('hidden');
+    $('#loginForm').removeClass('hidden');
+    clearMessages();
+});
+
+$('#forgotPasswordElement').submit(function(e) {
+    e.preventDefault();
+    const email = $('#forgotEmail').val().trim().toLowerCase();
+    const user = users.find(u => u.email === email);
+
+    if (!user) {
+        showError('#forgotError', 'Email not found in our system.');
+        return;
+    }
+
+    // Generate a temporary password
+    const tempPass = Math.random().toString(36).slice(-8);
+    user.password = tempPass;
+    localStorage.setItem('elektrikEelUsers', JSON.stringify(users));
+
+    // Send password reset email
+    const subject = 'Elektrik Eel Festival - Password Reset';
+    const body = `
+Hi ${user.name},
+
+A password reset was requested for your Elektrik Eel Festival account.
+
+Temporary Password: ${tempPass}
+
+Please login using this password and update it afterward.
+
+- Elektrik Eel Team
+`;
+    sendMailto(user.email, subject, body);
+
+    showSuccess('#forgotSuccess', 'Temporary password sent to your email.');
+    setTimeout(() => {
+        $('#backToLogin').click();
+    }, 2500);
+});
+
+    </script>
+    <script>
+        $(document).ready(function () {
+    const loggedInUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (loggedInUser) {
+        // Show welcome message and logout button
+        $('#welcomeUser').text(`Welcome, ${loggedInUser.name}`).show();
+        $('#logoutBtn').show();
+        $('#loginBtn').hide();
+    }
+
+    // Logout handler
+    $('#logoutBtn').click(function () {
+        localStorage.removeItem('currentUser');
+        location.reload(); // refresh to show LOGIN again
+    });
+});
+
+    </script>
+</body>
+</html>

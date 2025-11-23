@@ -1,0 +1,98 @@
+<?php
+include 'db.php';
+
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+session_start();
+
+// Make sure db.php exists and is correct
+if (!file_exists('db.php')) {
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Database connection file not found']);
+    exit;
+}
+
+include 'db.php';
+
+header('Content-Type: application/json');
+
+// Check if logged in
+if (!isset($_SESSION['username']) || empty($_SESSION['username'])) {
+    echo json_encode(['status' => 'error', 'message' => 'Not logged in']);
+    exit;
+}
+
+// Check if post_id is provided
+if (!isset($_POST['post_id']) || empty($_POST['post_id'])) {
+    echo json_encode(['status' => 'error', 'message' => 'Post ID missing']);
+    exit;
+}
+
+$post_id = intval($_POST['post_id']);
+$user = $_SESSION['username'];
+
+// Check if connection exists
+if (!isset($conn) || $conn->connect_error) {
+    echo json_encode(['status' => 'error', 'message' => 'Database connection failed']);
+    exit;
+}
+
+try {
+    // Check if the post exists and get the owner
+    $stmt = $conn->prepare("SELECT username FROM posts WHERE id = ?");
+    if (!$stmt) {
+        echo json_encode(['status' => 'error', 'message' => 'Database prepare failed: ' . $conn->error]);
+        exit;
+    }
+
+    $stmt->bind_param("i", $post_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 0) {
+        echo json_encode(['status' => 'error', 'message' => 'Post not found']);
+        exit;
+    }
+
+    $post = $result->fetch_assoc();
+    $post_owner = trim($post['username']);
+    $current_user = trim($user);
+
+    // Check if user owns the post (case-insensitive)
+    if (strcasecmp($post_owner, $current_user) !== 0) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'You cannot delete this post',
+            'debug' => [
+                'post_owner' => $post_owner,
+                'current_user' => $current_user
+            ]
+        ]);
+        exit;
+    }
+
+    // Delete the post
+    $stmt = $conn->prepare("DELETE FROM posts WHERE id = ?");
+    if (!$stmt) {
+        echo json_encode(['status' => 'error', 'message' => 'Delete prepare failed: ' . $conn->error]);
+        exit;
+    }
+
+    $stmt->bind_param("i", $post_id);
+
+    if ($stmt->execute()) {
+        echo json_encode(['status' => 'success', 'message' => 'Post deleted successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Delete failed: ' . $stmt->error]);
+    }
+
+    $stmt->close();
+
+} catch (Exception $e) {
+    echo json_encode(['status' => 'error', 'message' => 'Exception: ' . $e->getMessage()]);
+}
+
+$conn->close();
+?>

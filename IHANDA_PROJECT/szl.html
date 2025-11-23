@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHANDA - Safe Zone Locator</title>
+    <link rel="stylesheet" href="szl.css">
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-image/leaflet-image.js"></script>
+    <script src="https://unpkg.com/leaflet-easyprint@2.1.9/dist/bundle.min.js"></script>
+
+    <!-- html2canvas & jsPDF for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.min.js"></script>
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-title">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+
+        </div>
+        <!-- Hamburger button for mobile -->
+        <button class="hamburger" id="hamburger">&#9776;</button>
+
+        <nav class="navbar" id="navbar">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <a href="home.html"><img src="img/home.png" alt="">Home</a>
+            <a href="dr.html"><img src="img/disaster.png" alt="">Disaster Recognition</a>
+            <a href="#" class="active"><img src="img/locator.png" alt="">Safezone Locator</a>
+            <a href="checklist.html"><img src="img/checklist.png" alt="">Checklist</a>
+            <a href="hotlines.html"><img src="img/hotline.png" alt="">Hotlines</a>
+            <a href="cc.php"><img src="img/community.png" alt="">Community Corner</a>
+        </nav>
+    </header>
+
+    <main class="locator-container">
+        <h2>Find Your Nearest Safe Zone</h2>
+        <p>In times of disaster, knowing where to go can save lives. Use this page to locate evacuation centers,
+            hospitals, and emergency stations near you.</p>
+
+        <div class="locator-inner">
+            <div class="search-bar">
+                <input type="text" placeholder="Search for a location...">
+                <select>
+                    <option>All</option>
+                    <option>Evacuation Centers</option>
+                    <option>Health Centers</option>
+                    <option>Hospitals</option>
+                    <option>Fire Stations</option>
+                </select>
+            </div>
+
+            <div class="flex-container">
+                <div class="safezones">
+                    <div class="zone">
+                        <h3>Rogaciano M. Mercado Memorial General Hospital</h3>
+                        <p>Poblacion, Sta. Maria, Bulacan</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Sta. Maria General Hospital</h3>
+                        <p>Municipal Hall Drive, Santa Maria, Bulacan</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Mendoza General Hospital Inc.</h3>
+                        <p>F. Santiago St. corner Morales St., Poblacion, Santa Maria</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Mateos Diagnostic Clinic & General Hospital, Inc.</h3>
+                        <p>Santa Maria, Bulacan</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Santa Maria Rural Health Unit V</h3>
+                        <p>Barangay Catmon, Santa Maria, Bulacan</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Santa Maria Fire Station</h3>
+                        <p>M. Del Leon, Santa Maria, Bulacan</p>
+                    </div>
+                    <div class="zone">
+                        <h3>BFP Maria FS (Region 3)</h3>
+                        <p>(044) 328-2107, 0956-0935-872</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Barangay Balasing</h3>
+                        <p>Designated evacuation area</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Barangay Bulac</h3>
+                        <p>Designated evacuation area</p>
+                    </div>
+                    <div class="zone">
+                        <h3>Pulong Buhangin Elementary School</h3>
+                        <p>Listed as an evacuation center</p>
+                    </div>
+                </div>
+
+                <div class="map">
+                    <div id="map-container"></div>
+                    <div class="legend">
+                        <div><span style="background:lightgreen;"></span>Health Centers</div>
+                        <div><span style="background:black;"></span>Hospitals</div>
+                        <div><span style="background:maroon;"></span>Evacuation Center</div>
+                        <div><span style="background:#1d4ed8;"></span>Fire Department</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="download-btn">Download Safe Zone Route (PDF)</a>
+        </div>
+        <!-- Back to Top Button -->
+        <button id="backToTop" title="Go to top">
+            <img src="img/up.png" alt="Back to top" />
+        </button>
+    </main>
+    <script src="szl.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHANDA - Preparedness Checklist</title>
+    <link rel="stylesheet" href="checklist.css">
+</head>
+
+<body>
+    <!-- Header with Navbar -->
+    <header class="header">
+        <div class="logo-title">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+        </div>
+        <button class="hamburger" id="hamburger">&#9776;</button>
+
+        <nav class="navbar" id="navbar">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <a href="home.html"><img src="img/home.png" alt="">Home</a>
+            <a href="dr.html"><img src="img/disaster.png" alt="">Disaster Recognition</a>
+            <a href="szl.html"><img src="img/locator.png" alt="">Safezone Locator</a>
+            <a href="#" class="active"><img src="img/checklist.png" alt="">Checklist</a>
+            <a href="hotlines.html"><img src="img/hotline.png" alt="">Hotlines</a>
+            <a href="cc.php"><img src="img/community.png" alt="">Community Corner</a>
+        </nav>
+    </header>
+
+    <button id="backToTop" title="Go to top">
+        <img src="img/up.png" alt="Back to top" />
+    </button>
+
+    <div class="container" id="checklist-area">
+        <div class="header-section">
+            <h1 class="main-title">📦 Preparedness Checklist</h1>
+            <p class="subtitle">Make sure your Go-Bag is ready before disaster strikes. Tick the boxes as you pack!</p>
+        </div>
+
+        <div class="progress-wrapper">
+            <p class="progress-text">You’ve packed 0 of 29 items (0%).</p>
+            <div class="progress-bar">
+                <div class="progress-fill">0%</div>
+            </div>
+        </div>
+
+        <div class="checklist-wrapper">
+            <table>
+                <!-- Section 1 -->
+                <tr>
+                    <th>🥤 Basic Needs</th>
+                    <th>👕 Clothing & Shelter</th>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Drinking water (3L per person/day)</label></td>
+                    <td><label><input type="checkbox"> Extra clothes (2 sets)</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Ready-to-eat food</label></td>
+                    <td><label><input type="checkbox"> Blanket / thermal blanket</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Manual can opener</label></td>
+                    <td><label><input type="checkbox"> Raincoat / poncho</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Eating utensils</label></td>
+                    <td><label><input type="checkbox"> Sturdy shoes/boots</label></td>
+                </tr>
+
+                <!-- Section 2 -->
+                <tr>
+                    <th>🩹 Health & Safety</th>
+                    <th>📑 Important Documents</th>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> First aid kit</label></td>
+                    <td><label><input type="checkbox"> Photocopies of IDs</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Prescription medicines</label></td>
+                    <td><label><input type="checkbox"> Emergency contact list</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Face masks</label></td>
+                    <td><label><input type="checkbox"> Cash (coins & bills)</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Alcohol / sanitizer</label></td>
+                    <td><label><input type="checkbox"> Map with evacuation centers</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Soap & hygiene items</label></td>
+                    <td></td>
+                </tr>
+
+                <!-- Section 3 -->
+                <tr>
+                    <th>🔦 Tools & Equipment</th>
+                    <th>🐶 For Pets (Optional)</th>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Flashlight + batteries</label></td>
+                    <td><label><input type="checkbox"> Pet food (3-day supply)</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Whistle</label></td>
+                    <td><label><input type="checkbox"> Leash / carrier</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Multi-purpose tool</label></td>
+                    <td><label><input type="checkbox"> Vaccination record</label></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Radio (battery/hand-crank)</label></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><label><input type="checkbox"> Mobile phone + powerbank</label></td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="btn" id="download">📥 Download as PDF</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script src="checklist.js"></script>
+</body>
+
+</body>
+
+</html>

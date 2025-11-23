@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">PisoTrack</string>
+    <string name="select_date">Select Date</string>
+    <string name="amount">Amount</string>
+    <string name="description_notes">Description / Notes</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="save">Save</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="back_icon">Back Icon</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="start_date_yyyy_mm_dd">Start Date (yyyy-MM-dd)</string>
+    <string name="end_date_yyyy_mm_dd">End Date (yyyy-MM-dd)</string>
+    <string name="login_to_pisotrack">Login to PisoTrack</string>
+    <string name="register_an_account">Register an Account</string>
+    <string name="logout">Logout</string>
+    <string name="about">About</string>
+    <string name="register">Register</string>
+    <string name="register_to_pisotrack">Register to PisoTrack</string>
+</resources>

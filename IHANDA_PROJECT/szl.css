@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fdfaf3;
+    color: #111;
+}
+
+.header {
+    background: #800000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;
+    /* para bumaba sa small screens */
+}
+
+.logo {
+    width: 150px;
+    margin-right: 90px;
+    transition: 0.3s;
+}
+
+.title-text h1 {
+    font-size: 28px;
+    color: #fff;
+}
+
+.title-text p {
+    font-size: 14px;
+    color: #eee;
+    letter-spacing: 1px;
+}
+
+.navbar {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background .3s, color .3s;
+}
+
+.navbar a img {
+    width: 47px;
+    height: 40px;
+    transition: filter .3s;
+}
+
+.navbar a.active:not(:first-child),
+.navbar a:hover:not(:first-child) {
+    background: #fffaeb;
+    color: #a40000;
+}
+
+.navbar a.active:not(:first-child) img,
+.navbar a:hover:not(:first-child) img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(92%) saturate(3367%) hue-rotate(356deg) brightness(93%) contrast(96%);
+}
+
+.navbar a.active:first-child,
+.navbar a:hover:first-child {
+    background: transparent;
+    color: #fff;
+}
+
+.locator-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.locator-container h2 {
+    font-size: 26px;
+    color: #800000;
+    margin-bottom: 10px;
+}
+
+.locator-container p {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-bar input,
+.search-bar select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.flex-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.safezones {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+    overflow-y: auto;
+    max-height: 500px;
+    padding-right: 10px;
+}
+
+.zone {
+    position: relative;
+    z-index: 1500;
+    /* mas mataas sa map container kung kailangan */
+}
+
+
+.zone h3 {
+    font-size: 18px;
+    color: #800000;
+    margin-bottom: 3px;
+}
+
+.zone p {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+.map {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#map-container {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.legend div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.legend span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.download-btn {
+    display: inline-block;
+    background: #800000;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.download-btn:hover {
+    background: #a40000;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    background: none;
+
+    border: none;
+    cursor: pointer;
+    display: none;
+
+    padding: 0;
+    width: 50px;
+
+    height: 50px;
+}
+
+#backToTop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+#backToTop:hover img {
+    transform: translateY(-2px);
+
+}
+
+
+/* Hide hamburger and close button on desktop/laptop */
+.hamburger,
+.close-btn {
+    display: none;
+}
+
+
+/* Laptop screens  */
+@media (max-width: 1200px) {
+    .logo {
+        width: 130px;
+        margin-right: 50px;
+    }
+
+    .navbar a img {
+        width: 40px;
+        height: 35px;
+    }
+
+    .locator-container h2 {
+        font-size: 24px;
+    }
+
+    .zone h3 {
+        font-size: 17px;
+    }
+}
+
+/* Tablet screens  */
+@media (max-width: 992px) {
+    .logo {
+        width: 120px;
+        margin-right: 30px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .navbar a img {
+        width: 36px;
+        height: 32px;
+    }
+
+    .locator-container h2 {
+        font-size: 22px;
+    }
+
+    .zone h3 {
+        font-size: 16px;
+    }
+
+    .zone p {
+        font-size: 13px;
+    }
+}
+
+/* Hamburger button */
+.hamburger {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+
+    z-index: 3000;
+
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/* Hamburger button */
+.hamburger {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+
+    z-index: 3000;
+
+}
+
+/* Show hamburger on mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        margin-left: auto;
+    }
+
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+
+        width: 250px;
+        height: 100%;
+        background: #800000;
+        flex-direction: column;
+        padding-top: 60px;
+
+        gap: 10px;
+        transition: right 0.3s ease;
+        z-index: 2000;
+    }
+
+    /* Show sidebar when active */
+    .navbar.active {
+        right: 0;
+    }
+
+    .navbar a {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 14px;
+        color: #fff;
+        text-align: left;
+    }
+
+    .navbar a img {
+        width: 30px;
+        height: 25px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+}
+
+/* Small Mobile screens */
+@media (max-width: 480px) {
+    .logo {
+        width: 80px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+
+    .navbar a img {
+        width: 28px;
+        height: 25px;
+    }
+
+    .locator-container h2 {
+        font-size: 18px;
+    }
+
+    .zone h3 {
+        font-size: 14px;
+    }
+
+    .zone p {
+        font-size: 11px;
+    }
+
+    #map-container {
+        height: 250px;
+    }
+}

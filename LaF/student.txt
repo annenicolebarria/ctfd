@@ -1,0 +1,5 @@
+Email: admin@plmun.edu.ph
+Password: password123
+
+Email: student@student.plmun.edu.ph
+Password: student123

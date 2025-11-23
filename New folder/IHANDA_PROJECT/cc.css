@@ -1,0 +1,725 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fdfaf3;
+    color: #111;
+}
+
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fffaeb;
+    color: #a40000;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    z-index: 5000;
+    display: none;
+    min-width: 200px;
+}
+
+.header {
+    background: #800000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 150px;
+    margin-right: 90px;
+    transition: .3s;
+}
+
+.navbar {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.navbar a img {
+    width: 47px;
+    height: 40px;
+    filter: brightness(0) invert(1);
+    transition: .3s;
+}
+
+.navbar a.active,
+.navbar a:hover {
+    background: #fffaeb;
+    color: #a40000;
+}
+
+.navbar a.active img,
+.navbar a:hover img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(92%) saturate(3367%) hue-rotate(356deg) brightness(93%) contrast(96%);
+}
+
+.hero {
+    background: #800000;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: .9;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.post-form {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+}
+
+.post-textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+.post-textarea:focus {
+    outline: none;
+    border-color: #800000;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    transition: .3s;
+}
+
+.upload-btn:hover {
+    background: #eee;
+    border-color: #800000;
+    color: #800000;
+}
+
+.post-btn {
+    background: #800000;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.post-btn:hover {
+    background: #a40000;
+}
+
+.posts-section {
+    display: flex;
+    gap: 30px;
+}
+
+.posts-feed {
+    flex: 2;
+}
+
+.sidebar {
+    flex: 1;
+}
+
+.post {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #800000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.user-info h4 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.user-info .meta {
+    font-size: 12px;
+    color: #666;
+}
+
+.post-content {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Comment section */
+.comments {
+    margin-top: 10px;
+    padding-left: 20px;
+    border-left: 2px solid #ccc;
+}
+
+.comment {
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #800000;
+}
+
+.comment-time {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-left: 5px;
+}
+
+.comment-form {
+    display: flex;
+    margin-top: 5px;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 5px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+}
+
+.comment-form button {
+    padding: 5px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-left: 0;
+    background-color: #800000;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+}
+
+.comment-form button:hover {
+    background-color: #800000;
+}
+
+/* Comment container */
+.comment {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    border: 1px solid #eee;
+}
+
+/* Username bold */
+.comment strong {
+    color: #800000;
+}
+
+/* Comment time text */
+.comment-time {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* See more button */
+.see-more-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #800000, #4d0000);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+.see-more-btn:hover {
+    background: linear-gradient(135deg, #a00000, #660000);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.add-more-btn {
+    display: none;
+    /* default hidden, lalabas lang kapag may na-upload */
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #800000, #a05252);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+.add-more-btn:hover {
+    background: linear-gradient(135deg, #800000, #4d0000);
+
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Active (pag naka-click) */
+.add-more-btn:active {
+    transform: scale(0.95);
+}
+
+/* Optional focus style (accessibility) */
+.add-more-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.5);
+}
+
+/* Wrapper for images */
+.post-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+}
+
+/* Each image */
+.post-images img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    /* para hindi ma-distort */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Hover effect */
+.post-images img:hover {
+    transform: scale(1.05);
+}
+
+
+.action-btn:hover {
+    background: #f5f5f5;
+    color: #800000;
+}
+
+.action-btn.liked {
+    color: #e74c3c;
+}
+
+.tips-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+}
+
+.tips-card h3 {
+    font-size: 24px;
+    color: #800000;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.tips-card p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.cta-section {
+    text-align: center;
+    margin-top: 50px;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+}
+
+.cta-section h3 {
+    font-size: 24px;
+    color: #800000;
+    margin-bottom: 10px;
+}
+
+.cta-section p {
+    font-size: 18px;
+    color: #666;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none;
+    padding: 0;
+    width: 50px;
+    height: 50px;
+}
+
+#backToTop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: .3s;
+}
+
+#backToTop:hover img {
+    transform: translateY(-2px);
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: #fffaeb;
+    color: #a40000;
+    padding: 10px 15px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 120px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+    border-radius: 8px;
+    z-index: 5000;
+    top: 40px;
+    right: 0;
+}
+
+.dropdown-content a {
+    color: #800000;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background: #f5f5f5;
+}
+
+.dropdown.show .dropdown-content {
+    display: block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 4000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #800000;
+}
+
+.modal-content label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.modal-content button {
+    background: #800000;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.modal-content button:hover {
+    background: #a40000;
+}
+
+.close-login,
+.close-signup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    color: #800000;
+    cursor: pointer;
+}
+
+
+/* Hide hamburger and close button on desktop/laptop */
+.hamburger,
+.close-btn {
+    display: none;
+}
+
+/* Tablets & Laptops (≤992px) */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .tips-card h3 {
+        font-size: 24px;
+    }
+
+    .navbar a img {
+        width: 40px;
+        height: 36px;
+    }
+
+    .modal-content h2 {
+        font-size: 24px;
+    }
+}
+
+.close-btn {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    z-index: 3001;
+}
+
+/* Hamburger button */
+.hamburger {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+    z-index: 3000;
+}
+
+/* Show hamburger on mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background: #800000;
+        flex-direction: column;
+        padding-top: 60px;
+        gap: 10px;
+        transition: right 0.3s ease;
+        z-index: 2000;
+    }
+
+    .navbar.active {
+        right: 0;
+    }
+
+    .navbar a {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 14px;
+        color: #fff;
+        text-align: left;
+    }
+
+    .navbar a img {
+        width: 30px;
+        height: 25px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+}
+
+/* Small Mobile (≤480px) */
+@media (max-width: 480px) {
+    .logo {
+        width: 100px;
+    }
+
+    .navbar a img {
+        width: 28px;
+        height: 25px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .tips-card h3 {
+        font-size: 18px;
+    }
+
+    .modal-content h2 {
+        font-size: 20px;
+    }
+
+    .post-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}

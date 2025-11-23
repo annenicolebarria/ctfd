@@ -1,0 +1,8 @@
+# PLMUN Lost and Found Platform
+# Apache Configuration
+
+# Prevent directory browsing
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8

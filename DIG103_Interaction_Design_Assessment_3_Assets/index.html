@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektrik Eel Festival</title>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="electric-bg"></div>
+ <header>
+  <div class="header-content">
+    <div class="logo">ELEKTRIK EEL</div>
+
+    <!-- Burger icon -->
+    <div class="burger" id="burger">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navMenu">
+                <a href="#home">HOME</a>
+                <a href="about.html">ABOUT</a>
+                <a href="#tickets">TICKETS</a>
+                <a href="#shows">SHOWS</a>
+                <a href="#gallery">GALLERY</a>
+                <a href="#artists">ARTISTS</a>
+                <a href="#genres">GENRES</a>
+                
+                <!-- User info inside nav for mobile -->
+                <div class="user-info mobile-user-info" id="mobileUserInfo" style="display:none;">
+                    <span class="user-name" id="mobileWelcomeUser" style="display:none;">
+                        Welcome, <span id="mobileUserName"></span>
+                    </span>
+                    <button class="btn-logout" id="mobileLogoutBtn" style="display:none;">LOGOUT</button>
+                    <a href="login.html" class="login-btn" id="mobileLoginBtn">LOGIN</a>
+                </div>
+            </nav>
+            
+            <!-- Desktop user info -->
+              <div class="user-info desktop-user-info" id="desktopUserInfo" style="display:flex; align-items:center; gap:15px;">
+    <span class="user-name" id="welcomeUser" style="color:#00FF9D; font-size:14px; letter-spacing:1px; display:none;">
+        Welcome, <span id="userName"></span>
+    </span>
+    <button class="btn-logout" id="logoutBtn" style="display:none;">LOGOUT</button>
+
+    <a href="login.html" class="login-btn" id="loginBtn" style="
+        border:1px solid #00FF9D;
+        color:#00FF9D;
+        padding:8px 20px;
+        font-size:12px;
+        letter-spacing:2px;
+        text-decoration:none;
+        transition:all 0.3s;
+    ">LOGIN</a>
+</div>
+
+
+        </div>
+    </header>
+
+   <div class="container">
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="tagline">3 nights of premiere artistry and hypnotic craftsmanship</div>
+            <h1 class="hero-title">ELEKTRIK EEL</h1>
+            <div class="hero-subtitle">Festival</div>
+
+            <div class="social-icons hero-social">
+                <a href="#"><img src="img/fb.png" alt="Facebook"></a>
+                <a href="#"><img src="img/insta.png" alt="Instagram"></a>
+                <a href="#"><img src="img/x.png" alt="Twitter"></a>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#tickets" class="cta-btn primary">GET TICKETS</a>
+                <a href="#shows" class="cta-btn">VIEW SHOWS</a>
+            </div>
+        </div>
+        <div id="dateTimeContainer">
+    <p id="currentDateTime"></p>
+    <p id="openingStatus"></p>
+</div>
+
+    </section>
+
+
+
+        <section id="tickets">
+            <h2 class="section-title">Tickets</h2>
+            <div class="tickets-grid">
+                <div class="ticket-card">
+                    <div class="ticket-type">Early Bird</div>
+                    <div class="ticket-price"><span class="ticket-currency">$</span>129</div>
+                    <div class="ticket-info">Limited availability</div>
+                </div>
+                <div class="ticket-card">
+                    <div class="ticket-type">At the Door</div>
+                    <div class="ticket-price"><span class="ticket-currency">$</span>159</div>
+                    <div class="ticket-info">Subject to availability</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shows">
+            <h2 class="section-title">Shows</h2>
+            <div class="shows-grid">
+                <div class="show-card">
+                    <div class="show-city">BRISBANE</div>
+                    <div class="show-date">Dec 19th</div>
+                    <div class="show-venue">The Family</div>
+                    <div class="show-venue">Fortitude Valley</div>
+                    <div class="show-time">Starts 10pm</div>
+                </div>
+                <div class="show-card">
+                    <div class="show-city">SYDNEY</div>
+                    <div class="show-date">Dec 20th</div>
+                    <div class="show-venue">S.A.S.H</div>
+                    <div class="show-venue">CBD</div>
+                    <div class="show-time">Starts 10pm</div>
+                </div>
+                <div class="show-card">
+                    <div class="show-city">MELBOURNE</div>
+                    <div class="show-date">Dec 21st</div>
+                    <div class="show-venue">New Guernica</div>
+                    <div class="show-venue">CBD</div>
+                    <div class="show-time">Starts 10pm</div>
+                </div>
+            </div>
+        </section>
+        
+
+        <section id="gallery">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/m2.jpg" alt="DJ performing at festival">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/m1.jpg" alt="Festival crowd">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/m3.jpg" alt="Stage lights">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/a7.jpg" alt="DJ equipment">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/a5.jpg" alt="Festival night scene">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/a4.jpg" alt="Laser show">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">View</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="artists">
+            <h2 class="section-title">Artists</h2>
+            <div class="artists-grid">
+                <div class="artist-card">
+                    <div class="artist-name">Richie Hawtin</div>
+                    <div class="artist-country">Canada</div>
+                </div>
+                <div class="artist-card">
+                    <div class="artist-name">Robert Hood</div>
+                    <div class="artist-country">USA</div>
+                </div>
+                <div class="artist-card">
+                    <div class="artist-name">Surgeon</div>
+                    <div class="artist-country">UK</div>
+                </div>
+                <div class="artist-card">
+                    <div class="artist-name">Oscar Mulero</div>
+                    <div class="artist-country">Spain</div>
+                </div>
+                <div class="artist-card">
+                    <div class="artist-name">Robag Wruhme</div>
+                    <div class="artist-country">Germany</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="genres">
+            <h2 class="section-title">Genres</h2>
+            <div class="genres-grid">
+                <div class="genre-tag">Acid House</div>
+                <div class="genre-tag">Chicago House</div>
+                <div class="genre-tag">Deep House</div>
+                <div class="genre-tag">Tribal House</div>
+                <div class="genre-tag">Dark Electro</div>
+                <div class="genre-tag">Industrial</div>
+            </div>
+        </section>
+    </div>
+<section id="inquiries">
+    <h2 class="section-title">Inquiries</h2>
+    <form id="inquiryForm" class="inquiry-form">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="Your email address">
+        </div>
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Your message..."></textarea>
+        </div>
+        <button type="submit" class="cta-btn primary">SEND MESSAGE</button>
+        <p id="formStatus" class="form-status"></p>
+    </form>
+</section>
+<!-- Inquiry Popup -->
+<div id="popupMessage" class="popup-message">
+  <div class="popup-box">
+    <h3>Inquiry Sent 🎶</h3>
+    <p>Thanks for reaching out! We'll get back to you soon.</p>
+  </div>
+</div>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-table">
+            <h3>NAVIGATION</h3>
+            <a href="#home">HOME</a><br>
+            <a href="about.html">ABOUT</a><br>
+            <a href="#tickets">TICKETS</a><br>
+            <a href="#shows">SHOWS</a><br>
+            <a href="#gallery">GALLERY</a><br>
+            <a href="#artists">ARTISTS</a><br>
+            <a href="#genres">GENRES</a>
+        </div>
+
+        <div class="footer-table">
+            <h3>CONTACT</h3>
+            <p>Email: info@elektrikeelfest.com</p>
+            <p>Phone: 0413757715</p>
+            <p>Location: Brisbane, Australia </p>
+        </div>
+
+        <div class="footer-table">
+            <h3>FOLLOW US</h3>
+            <div class="social-icons">
+                <a href="#"><img src="img/fb.png" alt="Facebook"></a>
+                <a href="#"><img src="img/insta.png" alt="Instagram"></a>
+                <a href="#"><img src="img/x.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </div>
+<button id="scrollTopBtn">↑</button>
+    <div class="footer-bottom">
+        <p>&copy; 2024 ELEKTRIK EEL FESTIVAL. ALL RIGHTS RESERVED.</p>
+    </div>
+</footer>
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+document.getElementById("inquiryForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const status = document.getElementById("formStatus");
+
+    if (name && email && message) {
+        status.textContent = " Inquiry sent successfully! We'll get back to you soon.";
+        status.style.color = "#00FF9D"; // neon green success text
+        this.reset();
+    } else {
+        status.textContent = "⚠️ Please fill in all fields before sending.";
+        status.style.color = "#FF0044"; // red warning text
+    }
+
+    // optional: fade out message after a few seconds
+    setTimeout(() => {
+        status.textContent = "";
+    }, 4000);
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const burger = document.getElementById("burger");
+  const nav = document.querySelector("nav");
+
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("active");
+    nav.classList.toggle("active");
+  });
+});
+
+</script>
+<script>
+// Close navbar when clicking any link
+document.addEventListener("DOMContentLoaded", () => {
+  const burger = document.getElementById("burger");
+  const nav = document.querySelector("nav");
+  const navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      // Close the menu when a link is clicked
+      nav.classList.remove("active");
+      burger.classList.remove("active");
+    });
+  });
+});
+if (window.innerWidth > 900) {
+    mobileUserInfo.style.display = "none";
+} else {
+    desktopUserInfo.style.display = "none";
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const loggedInUser = JSON.parse(localStorage.getItem("currentUser"));
+
+  // Elements
+  const desktopUserInfo = document.getElementById("desktopUserInfo");
+  const mobileUserInfo = document.getElementById("mobileUserInfo");
+
+  const welcomeUser = document.getElementById("welcomeUser");
+  const userName = document.getElementById("userName");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  const mobileWelcomeUser = document.getElementById("mobileWelcomeUser");
+  const mobileUserName = document.getElementById("mobileUserName");
+  const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+  const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+
+  // === Handle Display ===
+  function updateUserView() {
+    const isDesktop = window.innerWidth > 900;
+
+    if (loggedInUser) {
+      // Set names
+      userName.textContent = loggedInUser.name;
+      mobileUserName.textContent = loggedInUser.name;
+
+      // Show only one version
+      if (isDesktop) {
+        desktopUserInfo.style.display = "flex";
+        mobileUserInfo.style.display = "none";
+      } else {
+        desktopUserInfo.style.display = "none";
+        mobileUserInfo.style.display = "flex";
+      }
+
+      // Buttons and text
+      welcomeUser.style.display = "inline";
+      logoutBtn.style.display = "inline-block";
+      loginBtn.style.display = "none";
+
+      mobileWelcomeUser.style.display = "block";
+      mobileLogoutBtn.style.display = "block";
+      mobileLoginBtn.style.display = "none";
+    } else {
+      // Not logged in
+      if (isDesktop) {
+        desktopUserInfo.style.display = "flex";
+        mobileUserInfo.style.display = "none";
+      } else {
+        desktopUserInfo.style.display = "none";
+        mobileUserInfo.style.display = "flex";
+      }
+
+      welcomeUser.style.display = "none";
+      logoutBtn.style.display = "none";
+      loginBtn.style.display = "inline-block";
+
+      mobileWelcomeUser.style.display = "none";
+      mobileLogoutBtn.style.display = "none";
+      mobileLoginBtn.style.display = "block";
+    }
+  }
+
+  // Initial render + resize
+  updateUserView();
+  window.addEventListener("resize", updateUserView);
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("currentUser");
+    location.reload();
+  };
+  logoutBtn.addEventListener("click", handleLogout);
+  mobileLogoutBtn.addEventListener("click", handleLogout);
+});
+
+</script>
+
+
+</body>
+</html>

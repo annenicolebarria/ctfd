@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="red">#FFF44336</color>
+    <color name="blue">#FF2196F3</color>
+
+    <color name="primary_background">#FF3F51B5</color>
+    <color name="primary_blue">#FF1976D2</color>
+    <color name="gray_text">#FF616161</color>
+    <color name="light_gray_hint">#FFBDBDBD</color>
+    <color name="input_bg_light">#FFF7F7F7</color>
+    <color name="accent_color">#FF4CAF50</color>
+    <color name="text_dark_gray">#FF616161</color>
+</resources>

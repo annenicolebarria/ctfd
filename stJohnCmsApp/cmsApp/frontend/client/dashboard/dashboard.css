@@ -1,0 +1,62 @@
+:root {
+    --gold: #EFBF04;
+    --dark-gold: #ac8f1d;
+    --black: #000;
+    --white: #fff;
+    --light-bg: #f8f9fa;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --text-muted: #6c757d;
+    --border-color: #e9ecef;
+    --card-bg: #fff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: var(--light-bg);
+    color: #333;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-top: 70px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.footer a {
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- DESKTOP STYLES (for screens larger than 992px) --- */
+@media (min-width: 992px) {
+    .main-content {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .panel {
+        padding: 1.5rem;
+    }
+
+    .card-header,
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+    }
+
+    /* Hide the scroll wrapper on desktop */
+    .table-responsive-mobile {
+        overflow-x: hidden;
+    }
+}

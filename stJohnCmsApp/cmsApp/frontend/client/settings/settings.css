@@ -1,0 +1,82 @@
+:root {
+    --gold: #EFBF04;
+    --dark-gold: #ac8f1d;
+    --black: #000;
+    --white: #fff;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--light-bg);
+    padding-top: 70px;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: var(--gold) !important;
+    border-bottom: none;
+}
+
+.navbar-brand,
+.navbar .nav-link {
+    color: var(--black) !important;
+}
+
+.navbar .nav-link.active {
+    font-weight: bold;
+}
+
+.mobile-logout-link {
+    display: block;
+    padding: 0.5rem;
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.mobile-logout-link:hover {
+    background-color: var(--dark-gold);
+    color: var(--white);
+}
+
+.card {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+
+.footer {
+    background-color: var(--gold);
+    color: var(--black);
+    margin-top: auto;
+}
+
+.footer a {
+    color: var(--black);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.input-group .btn {
+    border-left: none;
+}
+
+.input-group .form-control:focus {
+    border-right: none;
+}
+
+.input-group .form-control:focus + .btn {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+

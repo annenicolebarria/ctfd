@@ -1,0 +1,102 @@
+TRUNCATE TABLE readings;
+
+
+Ang comparison.php (at dashboard.php) ay para lang sa pag-display ng data na nasa database na. Hindi po dito nilalagay ang rules para sa pag-kolekta ng da
+taAng rules na 'yan ay nilalagay sa sensor device (yung Arduino code) o sa server-side script na tumatanggap ng data.
+
+
+
+Real insert.php
+
+<?php
+// Isama ang database connection
+include 'db.php'; //
+
+// Itakda ang timezone sa Pilipinas para tama ang lahat ng time checks
+date_default_timezone_set("Asia/Manila");
+
+// --- START: Iyong Mga Rules ---
+$allowed_start_hour = 6;  // 6:00 AM
+$allowed_end_hour = 23; // 11:00 PM (ibig sabihin, hihinto ng 23:00:00)
+$log_interval_minutes = 10; // 10 minutong pagitan
+// --- END: Iyong Mga Rules ---
+
+// Kunin ang sensor data
+$location = $_GET['location'] ?? $_POST['location'] ?? '';
+$soil = $_GET['soil'] ?? $_POST['soil'] ?? '';
+$temp = $_GET['temp'] ?? $_POST['temp'] ?? '';
+$humidity = $_GET['humidity'] ?? $_POST['humidity'] ?? '';
+$soil_temp = $_GET['soil_temp'] ?? $_POST['soil_temp'] ?? '';
+
+// === 1. Basic Validation ===
+if (empty($location) || !is_numeric($soil) || !is_numeric($temp) || !is_numeric($humidity) || !is_numeric($soil_temp)) {
+  echo "Error: Invalid or missing parameters.";
+  exit;
+}
+
+// === 2. Check ng Oras (6 AM hanggang 10:59 PM) ===
+$current_hour = (int) date('H');
+// Ang 11 PM ay oras 23. Ang check ay "mas mababa sa 23" (hanggang 22:59:59)
+if ($current_hour < $allowed_start_hour || $current_hour >= $allowed_end_hour) {
+  echo "Error: Data collection is paused. Active hours: 6:00 AM to 10:59 PM.";
+  exit;
+}
+
+// === 3. Check ng 10-Minute Interval ===
+// Hahanapin ang pinakahuling record para sa location na ito
+$stmt_check = $conn->prepare("SELECT timestamp FROM readings WHERE location = ? ORDER BY timestamp DESC LIMIT 1");
+$stmt_check->bind_param("s", $location);
+$stmt_check->execute();
+$result = $stmt_check->get_result();
+$stmt_check->close();
+
+if ($result->num_rows > 0) {
+  // Kung may record, kunin ang oras
+  $last_row = $result->fetch_assoc();
+  $last_timestamp = strtotime($last_row['timestamp']);
+  $current_time = time();
+  $minutes_since_last = ($current_time - $last_timestamp) / 60;
+
+  // Kung ang nakalipas na minuto ay mas mababa sa interval, huwag i-insert
+  if ($minutes_since_last < $log_interval_minutes) {
+    echo "Error: Data already logged for '$location' within the last $log_interval_minutes minutes. (" . round($minutes_since_last, 1) . " mins ago)";
+    exit;
+  }
+}
+// Kung walang record (num_rows == 0), ibig sabihin ito ang unang data, kaya tuloy lang.
+
+// === 4. Lahat ng Checks ay Pasado. I-insert ang Data. ===
+$stmt = $conn->prepare("INSERT INTO readings (soil, temp, humidity, soil_temp, location) VALUES (?, ?, ?, ?, ?)");
+$stmt->bind_param("dddds", $soil, $temp, $humidity, $soil_temp, $location);
+
+if ($stmt->execute()) {
+  echo "Data inserted successfully";
+
+  // Update sensor_status table
+  $timestamp = date("Y-m-d H:i:s");
+
+  // Only update if data is valid (not all zeros)
+  if ($soil != 0 || $temp != 0 || $humidity != 0 || $soil_temp != 0) {
+    $sensors = [
+      'Soil Moisture' => $soil,
+      'Temperature' => $temp,
+      'Humidity' => $humidity,
+      'Soil Temperature' => $soil_temp
+    ];
+
+    foreach ($sensors as $sensor_name => $value) {
+      if ($value != 0) { // Only update if sensor value is not zero
+        $update_stmt = $conn->prepare("INSERT INTO sensor_status (sensor_name, last_reported, farm_type) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE last_reported = VALUES(last_reported)");
+        $update_stmt->bind_param("sss", $sensor_name, $timestamp, $location);
+        $update_stmt->execute();
+        $update_stmt->close();
+      }
+    }
+  }
+} else {
+  echo "Error inserting data: " . $stmt->error;
+}
+
+$stmt->close();
+$conn->close();
+?>
