@@ -1,8 +1,0 @@
-Flask==2.3.3
-Pillow==10.0.0
-numpy==1.25.0
-tensorflow==2.14.0
-tensorflow-hub==0.14.0
-opencv-python==4.8.0.74
-ultralytics==8.0.20
-inference-sdk==0.52.1
